@@ -1,0 +1,353 @@
+/* =========================================================
+   Практична робота №3 — сайт компанії «World Trivia»
+   ========================================================= */
+
+/* ---------- 3.4 Сторінка ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Прихований текст для screen reader */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Посилання «перейти до вмісту» — видиме лише при фокусі з клавіатури */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    z-index: 10;
+    padding: 8px 12px;
+    color: #fff;
+    background: #0654b3;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: #333;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.brand__name {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+nav {
+    flex: 1;
+}
+
+/* ---------- 3.3 Навігаційне меню ---------- */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li {
+    margin: 10px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus {
+    text-decoration: underline;
+}
+
+/* ---------- Секції ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 20px;
+    margin: 20px 0;
+    line-height: 1.6;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 10px;
+}
+
+/* ---------- 3.5 Home ---------- */
+#home {
+    padding: 20px;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+#home h1,
+section h2 {
+    margin-top: 0;
+    color: #0654b3;
+}
+
+/* ---------- 3.6 Trivia ---------- */
+.trivia-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.trivia-item:last-child {
+    border-bottom: none;
+}
+
+.trivia-item img {
+    flex-shrink: 0;
+    width: 150px;
+    height: auto;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+
+.trivia-item h3 {
+    margin: 0 0 5px;
+}
+
+.trivia-item p {
+    margin: 0;
+}
+
+/* ---------- 3.7 Categories ---------- */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categories li {
+    margin: 5px;
+}
+
+.categories a {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #0654b3;
+    text-decoration: none;
+    border: 1px solid #0654b3;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.categories a:hover,
+.categories a:focus {
+    color: #fff;
+    background-color: #0654b3;
+}
+
+/* ---------- 3.8 Таблиця результатів ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    color: white;
+    background-color: #333;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e8f0fb;
+}
+
+/* ---------- 3.9 Контактна форма ---------- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+.contact-form label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    margin-top: 10px;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #0654b3;
+    border-color: #0654b3;
+}
+
+.contact-form button {
+    align-self: flex-start;
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #0654b3;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover,
+.contact-form button:focus {
+    background-color: #043c82;
+}
+
+/* ---------- 3.10 Subscribe: кнопка з пульсацією ---------- */
+#subscribe {
+    text-align: center;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(6, 84, 179, 0.6);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(6, 84, 179, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(6, 84, 179, 0);
+    }
+}
+
+.pulse-button {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: #0654b3;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    transition: background-color 0.3s ease;
+}
+
+.pulse-button:hover,
+.pulse-button:focus {
+    background-color: #ff9800;
+    animation-play-state: paused;
+}
+
+/* Користувачам, які вимкнули анімації в системі, пульсацію не показуємо */
+@media (prefers-reduced-motion: reduce) {
+    .pulse-button {
+        animation: none;
+    }
+}
+
+/* ---------- Футер ---------- */
+.site-footer {
+    padding: 15px 20px;
+    text-align: center;
+    color: white;
+    background-color: #333;
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: #9cc3ff;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .menu li {
+        margin: 6px 8px;
+    }
+
+    .trivia-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trivia-item img {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 0 10px;
+    }
+}

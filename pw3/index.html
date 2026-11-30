@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World Trivia — цікаві факти про світ, вікторини за категоріями, таблиця результатів і щоденна головоломка.">
+    <title>World Trivia — цікаві факти про світ</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+    <header class="site-header">
+        <div class="brand">
+            <img src="img/logo.svg" alt="" width="40" height="40">
+            <span class="brand__name">World Trivia</span>
+        </div>
+        <nav aria-label="Головне меню">
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trivia">Trivia</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#scores">Scores</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section id="home">
+            <h1>Ласкаво просимо до World Trivia!</h1>
+            <p>World Trivia — це компанія, що створює пізнавальні вікторини про країни, природу, історію та культуру нашої планети. Щодня ми публікуємо нові факти, проводимо змагання між гравцями з різних країн і пропонуємо головоломку дня. Перевірте свої знання, змагайтеся з друзями та відкривайте світ разом із нами.</p>
+        </section>
+
+        <section id="trivia">
+            <h2>Trivia: цікаві факти</h2>
+
+            <article class="trivia-item">
+                <img src="img/everest.svg" alt="Гора Еверест із засніженою вершиною" width="150" height="100">
+                <div>
+                    <h3>Еверест росте</h3>
+                    <p>Найвища гора світу щороку піднімається приблизно на 4 мм через рух Індійської тектонічної плити. Її висота — 8848,86 м над рівнем моря.</p>
+                </div>
+            </article>
+
+            <article class="trivia-item">
+                <img src="img/wall.svg" alt="Велика Китайська стіна серед зелених пагорбів" width="150" height="100">
+                <div>
+                    <h3>Велика Китайська стіна</h3>
+                    <p>Загальна довжина всіх ділянок стіни разом із відгалуженнями перевищує 21 000 км. Всупереч поширеному міфу, її не видно неозброєним оком із космосу.</p>
+                </div>
+            </article>
+
+            <article class="trivia-item">
+                <img src="img/amazon.svg" alt="Річка Амазонка серед тропічного лісу" width="150" height="100">
+                <div>
+                    <h3>Амазонка — найповноводніша річка</h3>
+                    <p>Амазонка несе в океан близько 20 % усієї прісної води, що надходить зі світових річок. У неї понад 1100 приток.</p>
+                </div>
+            </article>
+
+            <article class="trivia-item">
+                <img src="img/sahara.svg" alt="Піщані дюни пустелі Сахара та верблюд" width="150" height="100">
+                <div>
+                    <h3>Сахара колись була зеленою</h3>
+                    <p>Приблизно 6–10 тисяч років тому на місці Сахари були савани з озерами, де жили бегемоти й жирафи. Про це свідчать наскельні малюнки.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="categories">
+            <h2>Categories</h2>
+            <p>Оберіть тему вікторини:</p>
+            <ul class="categories">
+                <li><a href="#trivia"><span aria-hidden="true">🌍</span> <span>Географія</span></a></li>
+                <li><a href="#trivia"><span aria-hidden="true">🏛️</span> <span>Історія</span></a></li>
+                <li><a href="#trivia"><span aria-hidden="true">🔬</span> <span>Наука</span></a></li>
+                <li><a href="#trivia"><span aria-hidden="true">🎨</span> <span>Мистецтво</span></a></li>
+                <li><a href="#trivia"><span aria-hidden="true">⚽</span> <span>Спорт</span></a></li>
+                <li><a href="#trivia"><span aria-hidden="true">🦁</span> <span>Природа</span></a></li>
+            </ul>
+        </section>
+
+        <section id="scores">
+            <h2>Scores</h2>
+            <div class="table-wrap">
+                <table>
+                    <caption class="sr-only">Таблиця найкращих результатів гравців World Trivia</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Country</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Олена Коваль</td><td>980</td><td>Україна</td><td>Географія</td><td><time datetime="2026-11-28">28.11.2026</time></td></tr>
+                        <tr><td>2</td><td>Lukas Weber</td><td>955</td><td>Німеччина</td><td>Історія</td><td><time datetime="2026-11-27">27.11.2026</time></td></tr>
+                        <tr><td>3</td><td>Maria García</td><td>930</td><td>Іспанія</td><td>Наука</td><td><time datetime="2026-11-27">27.11.2026</time></td></tr>
+                        <tr><td>4</td><td>Ярослав Мельник</td><td>910</td><td>Україна</td><td>Спорт</td><td><time datetime="2026-11-26">26.11.2026</time></td></tr>
+                        <tr><td>5</td><td>Emma Wilson</td><td>885</td><td>Канада</td><td>Мистецтво</td><td><time datetime="2026-11-25">25.11.2026</time></td></tr>
+                        <tr><td>6</td><td>Kenji Sato</td><td>860</td><td>Японія</td><td>Природа</td><td><time datetime="2026-11-24">24.11.2026</time></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="subscribe">
+            <h2>Subscribe</h2>
+            <p>Отримуйте нову головоломку щодня на свою пошту.</p>
+            <button class="pulse-button" type="button" aria-label="Підписатися на щоденну головоломку Puzzle of the Day">Puzzle of the Day <span aria-hidden="true">🧩</span></button>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Маєте ідею для нової вікторини або питання щодо результатів? Напишіть нам.</p>
+            <form class="contact-form" action="#" method="post">
+                <label for="name">Ім'я</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="message">Повідомлення</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Надіслати <span class="sr-only">повідомлення команді World Trivia</span></button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 World Trivia. Усі права захищено.</p>
+        <p>Розробник: Гусак Максим, ТК-41 · <a href="../index.html">До списку робіт</a></p>
+    </footer>
+</body>
+</html>
