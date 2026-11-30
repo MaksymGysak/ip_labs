@@ -1,0 +1,357 @@
+/* =========================================================
+   Лабораторна робота №7 — Flexbox, Grid, transitions, animations
+   Варіант 2: header#hero_container + блок «Новини університету» (lpnu.ua)
+   ========================================================= */
+
+/* ---------- База ---------- */
+html {
+    font-size: 10px;                    /* 1rem = 10px, як на lpnu.ua */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto Condensed", Arial, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: #333;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ---------- Анімації ---------- */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-zoom {
+    from { background-size: 110%; }
+    to   { background-size: 100%; }
+}
+
+/* =========================================================
+   HEADER #hero_container (Flexbox)
+   ========================================================= */
+#hero_container {
+    display: flex;
+    flex-direction: column;
+    background: rgb(46, 49, 146);
+}
+
+/* Головне фото з заголовком новини */
+#hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;          /* заголовок притиснутий донизу */
+    align-items: center;
+    min-height: 550px;
+    background-color: rgb(46, 49, 146);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+/* градієнт знизу, щоб білий текст читався на фото */
+#hero .shadow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 350px;
+    background: linear-gradient(to bottom, rgba(46, 49, 146, 0), rgba(46, 49, 146, 1));
+}
+
+.hero__inner {
+    position: relative;                 /* над .shadow */
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero__title {
+    margin: 0 0 5rem;
+    font-size: 5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    animation: fade-up 1s ease-out both;
+}
+
+.hero__title a {
+    color: #fff;
+    transition: color 0.6s ease-out;
+}
+
+.hero__title a:hover {
+    color: #00A1E4;
+}
+
+/* Рядок швидких посилань */
+.shortcuts {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(to right, #2E3192, #fff, #2E3192) 1;
+}
+
+.shortcut {
+    display: flex;
+    flex: 1 1 25%;                      /* 4 однакові колонки */
+    justify-content: center;
+    align-items: center;
+    min-height: 134px;
+    padding: 15px;
+    color: #fff;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.shortcut-2,
+.shortcut-4 {
+    background: #252775;
+}
+
+.shortcut:hover {
+    color: #00A1E4;
+    background-color: #1b1d5c;
+}
+
+.shortcut h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    font-size: 2.1rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.shortcut i {
+    color: #00A1E4;
+    transition: transform 0.4s ease;
+}
+
+.shortcut:hover i {
+    transform: scale(1.25) rotate(-8deg);
+}
+
+/* =========================================================
+   MAIN: «Новини університету» (Grid)
+   ========================================================= */
+.main-container {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.news__title {
+    margin: 2rem 0 3rem;
+    font-size: 2.8rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.news__title a {
+    color: #252775;
+    border-bottom: 2px solid #252775;
+    transition: color 0.6s ease, border-color 0.6s ease;
+}
+
+.news__title a:hover {
+    color: #00A1E4;
+    border-color: #00A1E4;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);      /* Desktop: 4 колонки */
+    gap: 3rem;
+}
+
+.news-card {
+    animation: fade-up 0.8s ease-out both;
+}
+
+/* поява карток по черзі */
+.news-card:nth-child(2) { animation-delay: 0.1s; }
+.news-card:nth-child(3) { animation-delay: 0.2s; }
+.news-card:nth-child(4) { animation-delay: 0.3s; }
+.news-card:nth-child(5) { animation-delay: 0.4s; }
+.news-card:nth-child(6) { animation-delay: 0.5s; }
+.news-card:nth-child(7) { animation-delay: 0.6s; }
+.news-card:nth-child(8) { animation-delay: 0.7s; }
+
+.news-card > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #444;
+}
+
+.news-card__teaser {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid #757575;
+}
+
+.news-card__teaser img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card__date {
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    padding: 5px 7px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    background: #757575;
+    transition: background-color 0.4s ease;
+}
+
+.news-card__title {
+    margin: 1.2rem 0 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #252775;
+    transition: color 0.4s ease;
+}
+
+.news-card:hover .news-card__teaser img {
+    transform: scale(1.06);
+}
+
+.news-card:hover .news-card__date {
+    background: #00A1E4;
+}
+
+.news-card:hover .news-card__title {
+    color: #00A1E4;
+}
+
+.page-footer {
+    padding: 1.5rem;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.page-footer a {
+    color: #252775;
+}
+
+/* =========================================================
+   МЕДІА-ЗАПИТИ: Mobile / Tablet / Desktop
+   ========================================================= */
+
+/* Tablet: 768px – 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    #hero {
+        min-height: 400px;
+    }
+
+    #hero .shadow {
+        min-height: 270px;
+    }
+
+    .hero__title {
+        margin-bottom: 3rem;
+        font-size: 4rem;
+    }
+
+    .shortcut {
+        min-height: 110px;
+    }
+
+    .shortcut h3 {
+        flex-direction: column;
+        font-size: 1.6rem;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 колонки */
+    }
+}
+
+/* Mobile: до 767px */
+@media (max-width: 767px) {
+    #hero {
+        min-height: 300px;
+    }
+
+    #hero .shadow {
+        min-height: 160px;
+    }
+
+    .hero__title {
+        margin-bottom: 2.4rem;
+        font-size: 2.4rem;
+    }
+
+    .shortcuts {
+        flex-wrap: wrap;                /* 2 × 2 */
+    }
+
+    .shortcut {
+        flex-basis: 50%;
+        min-height: 104px;
+    }
+
+    .shortcut-2,
+    .shortcut-4 {
+        background: none;
+    }
+
+    .shortcut-1,
+    .shortcut-4 {
+        background: #252775;
+    }
+
+    .shortcut h3 {
+        flex-direction: column;
+        font-size: 1.5rem;
+    }
+
+    .news__title {
+        font-size: 2.4rem;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;     /* 1 колонка */
+        gap: 2.5rem;
+    }
+}
