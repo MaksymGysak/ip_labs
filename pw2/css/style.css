@@ -1,27 +1,29 @@
 /* =========================================================
-   Практична робота №2 — Верстка лендінгу «Pets» (Figma: Landing Page UI Kit)
-   Значення кольорів, шрифтів і відступів взято з панелі Properties макету
-   (фрейми «Pets 1280px» та «Pets 360px»).
+   Практична робота №2 — лендінг «Pets» (варіант 2)
+   Макет: Figma «Landing Page UI Kit», фрейми «Pets 1280px» і «Pets 360px».
+   Кольори, шрифти та відступи зчитано з панелі Properties (Design Mode),
+   відстані — вимірюванням із затиснутою клавішею Alt.
    ========================================================= */
 
-/* ---------- Змінні (Color styles / Text styles макету) ---------- */
+/* ---------- 1. Змінні: Color styles і Text styles макету ---------- */
 :root {
-    --color-text: #2D2D2D;      /* Text color */
-    --color-blue: #3366FF;      /* Blue */
-    --color-yellow: #F8D57E;    /* Yellow */
-    --color-white: #FFFFFF;
-    --bg-hero: #F7F5FD;         /* Header 1280px */
-    --bg-video: #F2FAF8;        /* Video 1280px */
-    --bg-card: #F7F7F7;         /* Feature card */
-    --bg-feedback: #E5F4F2;     /* User Feedback (Pets) */
-    --bg-cta: #FCFAF5;          /* Off white */
+    --text: #2D2D2D;            /* Text color */
+    --blue: #3366FF;            /* Blue — кнопка Log in */
+    --yellow: #F8D57E;          /* Yellow — Primary CTA */
+    --white: #FFFFFF;
+    --bg-hero: #F7F5FD;         /* Fill «Header 1280px» */
+    --bg-video: #F2FAF8;        /* Fill «Video 1280px» */
+    --bg-card: #F7F7F7;         /* Fill картки Features */
+    --bg-feedback: #E5F4F2;     /* Fill «User Feedback 1280px» */
+    --bg-cta: #FCFAF5;          /* Fill «CTA 1280px» (Off white) */
 
     --font: 'Poppins', sans-serif;
-    --radius: 10px;
-    --side-padding: 100px;      /* відступ від краю фрейму 1280px */
+    --radius: 10px;             /* Corner radius кнопок і карток */
+    --frame: 1280px;            /* ширина десктопного фрейму */
+    --gutter: 100px;            /* бічний відступ контенту у фреймі */
 }
 
-/* ---------- Скидання стилів ---------- */
+/* ---------- 2. Скидання стилів ---------- */
 *,
 *::before,
 *::after {
@@ -36,16 +38,17 @@ html {
 
 body {
     font-family: var(--font);
-    font-size: 18px;            /* Body Text 18px - Regular */
+    font-size: 18px;            /* Body Text 18px – Regular */
     line-height: 32px;
     font-weight: 400;
-    color: var(--color-text);
-    background-color: var(--color-white);
+    color: var(--text);
+    background: var(--white);
 }
 
 img {
     display: block;
     max-width: 100%;
+    height: auto;
 }
 
 ul {
@@ -57,44 +60,66 @@ a {
     text-decoration: none;
 }
 
-/* ---------- Кнопки (Primary CTA / Secondary CTA) ---------- */
-.btn {
+button {
+    font: inherit;
+}
+
+/* прихований для очей, але доступний для screen reader текст */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--frame);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+/* ---------- 3. Компоненти ---------- */
+/* Кнопки: Auto layout horizontal, alignment center */
+.button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 16px 50px;         /* 203x64 у макеті */
     border-radius: var(--radius);
     font-size: 18px;
     line-height: 32px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.btn:hover {
+.button:hover,
+.button:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(45, 45, 45, 0.15);
+    box-shadow: 0 10px 20px rgba(45, 45, 45, 0.15);
 }
 
-.btn--yellow {
+.button--yellow {               /* Get Started: 203 × 64, padding 16/50 */
     min-width: 203px;
-    background-color: var(--color-yellow);
-    color: var(--color-text);
+    padding: 16px 50px;
+    background: var(--yellow);
 }
 
-.btn--blue {
-    padding: 11px 50px;         /* 153x54 у макеті */
-    background-color: var(--color-blue);
-    color: var(--color-white);
+.button--blue {                 /* Log in: 153 × 54, padding 11/50 */
+    padding: 11px 50px;
+    background: var(--blue);
+    color: var(--white);
 }
 
-.btn--small-text {
-    font-size: 16px;            /* «Contact us» — 16px / 24px */
-    line-height: 24px;
+.button--small {                /* Contact us: 16px / 24px */
     padding: 20px 52px;
+    font-size: 16px;
+    line-height: 24px;
 }
 
-/* ---------- Логотип ---------- */
+/* Логотип: Auto layout horizontal, gap 10, center */
 .logo {
-    display: flex;              /* Auto layout: horizontal, gap 10, center */
+    display: flex;
     align-items: center;
     gap: 10px;
 }
@@ -106,69 +131,75 @@ a {
     text-transform: uppercase;
 }
 
-/* ---------- Top Bar ---------- */
-.top-bar {
+/* ---------- 4. Top Bar (1280 × 100) ---------- */
+.header__inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 100px;
-    padding: 0 var(--side-padding);
 }
 
-.top-bar__actions {
+.header__menu {
     display: flex;
     align-items: center;
     gap: 30px;
 }
 
-.top-bar__link:hover {
-    color: var(--color-blue);
+.header__link {
+    transition: color 0.2s ease;
 }
 
-/* ---------- Hero (Header 1280px) ---------- */
+.header__link:hover {
+    color: var(--blue);
+}
+
+/* ---------- 5. Hero «Header 1280px» (1280 × 600) ---------- */
 .hero {
     display: flex;
     justify-content: center;
-    padding: 143px 20px;
-    background-color: var(--bg-hero);
-}
-
-.hero__content {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    max-width: 769px;
+    min-height: 600px;
+    padding: 0 20px;
+    background: var(--bg-hero);
     text-align: center;
 }
 
+.hero__content {
+    display: flex;              /* Auto layout vertical, center */
+    flex-direction: column;
+    align-items: center;
+    max-width: 769px;
+}
+
 .hero__title {
-    font-size: 80px;            /* Headline 80px - SemiBold */
+    font-size: 80px;            /* Headline 80px – SemiBold */
     line-height: 90px;
     font-weight: 600;
 }
 
-.hero__subtitle {
+.hero__text {
     max-width: 466px;
-    margin-top: 30px;
-    margin-bottom: 40px;
+    margin: 30px 0 40px;        /* виміряно через Alt: 30 і 40 px */
     opacity: 0.4;
 }
 
-/* ---------- Video ---------- */
+/* ---------- 6. Video (1280 × 600) ---------- */
 .video {
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 600px;
     padding: 70px 20px;
-    background-color: var(--bg-video);
+    background: var(--bg-video);
 }
 
-.video__frame {
+.video__player {
     position: relative;
     width: 765px;
     max-width: 100%;
     aspect-ratio: 765 / 460;
-    border-radius: var(--radius);
     overflow: hidden;
+    border-radius: var(--radius);
 }
 
 .video__cover {
@@ -177,9 +208,9 @@ a {
     object-fit: cover;
 }
 
-/* напівпрозорий градієнт поверх фото (Fill: Linear) */
-.video__frame::after {
-    content: '';
+/* Fill: Linear gradient поверх фото */
+.video__player::after {
+    content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(45, 45, 45, 0.8) 0%, rgba(45, 45, 45, 0.5) 100%);
@@ -196,33 +227,34 @@ a {
     align-items: center;
     width: 90px;
     height: 90px;
-    padding-left: 8px;          /* оптичне вирівнювання трикутника */
-    border: none;
-    background: transparent;
+    padding-left: 8px;
+    border: 0;
+    background: none;
     cursor: pointer;
     transform: translate(-50%, -50%);
-    transition: transform 0.2s ease;
+    transition: transform 0.25s ease;
 }
 
-/* у Figma трикутник (Polygon) повернутий на 90° */
 .video__play img {
-    transform: rotate(90deg);
+    transform: rotate(90deg);   /* Polygon у Figma повернутий на 90° */
 }
 
 .video__play:hover {
-    transform: translate(-50%, -50%) scale(1.1);
+    transform: translate(-50%, -50%) scale(1.12);
 }
 
-/* ---------- Logos ---------- */
-.logos {
+/* ---------- 7. Logos (1280 × 400) ---------- */
+.partners {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: 70px;
-    padding: 127px 20px;
+    min-height: 400px;
+    padding: 60px 20px;
 }
 
-.logos__row {
+.partners__row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -230,11 +262,22 @@ a {
     gap: 30px 70px;
 }
 
-/* ---------- Features ---------- */
+.partners__row img {
+    filter: grayscale(1);
+    opacity: 0.9;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.partners__row img:hover {
+    filter: none;
+    opacity: 1;
+}
+
+/* ---------- 8. Features (1280 × 728) ---------- */
 .features {
     display: flex;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 40px 20px 64px;
 }
 
 .features__grid {
@@ -243,50 +286,53 @@ a {
     gap: 40px;
 }
 
-.card {
-    display: flex;              /* Auto layout: vertical, gap 30 */
+/* Картка: Auto layout vertical, gap 30, padding 40, align top left */
+.feature {
+    display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 30px;
-    min-height: 304px;
     padding: 40px;
-    background-color: var(--bg-card);
+    background: var(--bg-card);
     border-radius: var(--radius);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card:hover {
+.feature:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(45, 45, 45, 0.08);
 }
 
-.card__text {
-    display: flex;              /* Auto layout: vertical, gap 15 */
+/* Текстовий блок картки: Auto layout vertical, gap 15 */
+.feature__body {
+    display: flex;
     flex-direction: column;
     gap: 15px;
     max-width: 236px;
 }
 
-.card__title {
-    font-size: 18px;            /* Secondary Body Text Title 18px - SemiBold */
+.feature__title {
+    font-size: 18px;            /* Secondary Body Text Title 18px – SemiBold */
     line-height: 32px;
     font-weight: 600;
 }
 
-.card__subtitle {
+.feature__text {
     opacity: 0.5;
 }
 
-/* ---------- User Feedback ---------- */
+/* ---------- 9. User Feedback (1280 × 500) ---------- */
 .feedback {
     display: flex;
     justify-content: center;
-    padding: 133px 20px;
-    background-color: var(--bg-feedback);
+    align-items: center;
+    min-height: 500px;
+    padding: 80px 20px;
+    background: var(--bg-feedback);
 }
 
-.feedback__content {
+.feedback__inner {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -294,7 +340,7 @@ a {
     text-align: center;
 }
 
-.feedback__icon {
+.feedback__quote {
     margin-bottom: 20px;
 }
 
@@ -307,18 +353,20 @@ a {
     opacity: 0.5;
 }
 
-/* ---------- CTA ---------- */
+/* ---------- 10. CTA (1280 × 502) ---------- */
 .cta {
-    display: flex;              /* Auto layout: vertical, gap 40, center */
+    display: flex;              /* Auto layout vertical, gap 40, center */
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: 40px;
-    padding: 107px 20px;
-    background-color: var(--bg-cta);
+    min-height: 502px;
+    padding: 80px 20px;
+    background: var(--bg-cta);
     text-align: center;
 }
 
-.cta__text {
+.cta__content {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -331,17 +379,17 @@ a {
     font-weight: 600;
 }
 
-.cta__subtitle {
+.cta__text {
     max-width: 385px;
     opacity: 0.5;
 }
 
-/* ---------- Footer ---------- */
-.footer {
+/* ---------- 11. Footer (1280 × 135) ---------- */
+.footer__inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 50px var(--side-padding);
+    min-height: 135px;
 }
 
 .footer__links {
@@ -352,17 +400,7 @@ a {
 }
 
 .footer__links a:hover {
-    color: var(--color-blue);
-}
-
-.footer__copy {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.footer__copy-sign {
-    line-height: 18px;
+    color: var(--blue);
 }
 
 .footer__socials {
@@ -376,72 +414,79 @@ a {
 }
 
 .footer__socials a:hover {
-    opacity: 0.7;
+    opacity: 0.6;
 }
 
-.back-link {
-    padding: 0 0 24px;
+.footer__back {
+    padding-bottom: 24px;
     font-size: 14px;
     line-height: 20px;
     text-align: center;
     opacity: 0.6;
 }
 
-.back-link a:hover {
+.footer__back a:hover {
     text-decoration: underline;
 }
 
 /* =========================================================
-   Адаптив: фрейм «Pets 360px»
+   12. Адаптив — фрейм «Pets 360px»
    ========================================================= */
 @media (max-width: 900px) {
     :root {
-        --side-padding: 20px;
+        --gutter: 20px;
     }
 
-    .top-bar {
+    .header__inner {
         height: 80px;
     }
 
-    .top-bar__link {
+    .header__menu {
+        gap: 16px;
+    }
+
+    .header__link {
         display: none;
     }
 
-    .btn--blue {
+    .button--blue {
         padding: 6px 24px;
         font-size: 16px;
     }
 
     .hero {
+        min-height: 0;
         padding: 80px 20px;
     }
 
     .hero__title,
     .cta__title {
-        font-size: 50px;        /* Secondary Titles 50px - SemiBold */
+        font-size: 50px;        /* Secondary Titles 50px – SemiBold */
         line-height: 60px;
     }
 
-    .hero__subtitle {
+    .hero__text {
         opacity: 0.5;
     }
 
     .video {
+        min-height: 0;
         padding: 54px 20px;
     }
 
-    .logos {
+    .partners {
         gap: 30px;
+        min-height: 0;
         padding: 42px 20px;
     }
 
-    .logos__row {
+    .partners__row {
         gap: 24px 32px;
     }
 
-    .logos__row img {
-        height: 22px;
+    .partners__row img {
         width: auto;
+        height: 22px;
     }
 
     .features {
@@ -453,18 +498,21 @@ a {
     }
 
     .feedback {
+        min-height: 0;
         padding: 80px 40px;
     }
 
     .cta {
+        min-height: 0;
         padding: 80px 20px;
     }
 
-    .footer {
+    .footer__inner {
         flex-direction: column;
         align-items: flex-start;
         gap: 40px;
-        padding: 40px;
+        padding-top: 40px;
+        padding-bottom: 40px;
     }
 
     .footer__links {
