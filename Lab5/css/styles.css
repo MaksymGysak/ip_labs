@@ -1,146 +1,172 @@
-* {
-    box-sizing: border-box;
+/* =========================================================
+   Лабораторна робота №5 — CSS. Блочна модель. Developer Tools
+   Варіант 4: header#events_container з https://lpnu.ua/
+   Стилі перенесено з панелі Elements → Styles / Computed
+   ========================================================= */
+
+/* ---------- База (Bootstrap 3 на lpnu.ua: 1rem = 10px) ---------- */
+html {
+    font-size: 10px;
 }
 
 body {
     margin: 0;
-    padding: 0;
     font-family: "Roboto Condensed", Arial, sans-serif;
-    color: rgb(51, 51, 51);
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333333;
     background-color: #ffffff;
 }
 
-/* Основний блок подій */
-
-#events_container {
-    display: block;
-    width: 100%;
-    padding: 30px 0 0 0;
-    margin: 0;
-
-    background-color: rgb(37, 39, 117);
-    color: rgb(51, 51, 51);
-
-    font-family: "Roboto Condensed", sans-serif;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22.8571px;
-
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Контейнер */
-
-#events_container .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 15px;
+/* ---------- Блок «Незабаром у Львівській політехніці» ---------- */
+#events_container {
+    padding: 3rem 0 3rem 0;          /* 30px зверху і знизу */
+    background: #252775;             /* темно-синій фон блоку */
+    font-family: "Roboto Condensed", sans-serif;
+    font-weight: normal;
 }
 
-.region-events {
-    width: 100%;
+/* .container — ширина контенту як у Bootstrap */
+.container {
+    width: 1170px;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 15px;
+    padding-left: 15px;
 }
 
-.events-block {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-/* Заголовок */
-
-.view-header {
-    margin-bottom: 25px;
+/* Заголовок блоку */
+#events_container h2 {
+    margin: 15px 0 30px 0;
+    font-size: 2.8rem;               /* 28px */
+    font-weight: 400;
+    line-height: 1.1;
     text-align: center;
 }
 
-.view-header h2 {
-    margin: 0 0 20px;
-    font-family: "Roboto Condensed", sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.3;
+#events_container h2 a,
+#events_container h2 a:visited {
+    padding-bottom: 2px;
+    border-bottom: 2px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 2s ease-out, border-bottom 2s ease-out;
 }
 
-.view-header a {
-    color: #ffffff;
+#events_container h2 a:hover,
+#events_container h2 a:active {
+    border-bottom-color: #00A1E4;
+    color: #00A1E4;
+}
+
+/* ---------- Сітка подій (float, як .col-xs-6 / .col-sm-4 / .col-lg-2) ---------- */
+.row {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.row::after {                        /* clearfix */
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.col {
+    position: relative;
+    float: left;
+    width: 16.66666667%;             /* 6 подій у ряд (col-lg-2) */
+    min-height: 1px;
+    margin-bottom: 3rem;             /* 30px між рядами */
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* Картка події */
+#events_container .views-field {
+    height: 100%;
+    background: #ffffff;
+}
+
+#events_container .views-field a {
+    display: block;
+    color: #333333;
     text-decoration: none;
 }
 
-/* Список подій */
-
-.events-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 15px;
-    width: 100%;
-}
-
-.event {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-.event a {
-    display: block;
-    color: #ffffff;
-    text-decoration: none;
-}
-
-.event img {
+.img-responsive {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
-    margin-bottom: 10px;
+    border: 0;
+}
+
+#events_container a img {
+    opacity: 0.85;
+    transition: opacity 2s ease-out;
+}
+
+#events_container a:hover img {
+    opacity: 1;
 }
 
 /* Дата події */
-
 .event_date {
-    margin-bottom: 10px;
-    color: #ffffff;
+    padding: 15px;
+    border-bottom: 1px dotted #252775;
     font-size: 14px;
-    font-weight: 400;
+    text-align: center;
+    color: #333333;
 }
 
 /* Назва події */
-
-.event h3 {
+#events_container h3 {
     margin: 0;
-    color: #ffffff;
-    font-family: "Roboto Condensed", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
+    padding: 15px;
+    font-size: 1.8rem;               /* 18px */
+    font-weight: 400;
+    line-height: 1.1;
+    color: #333333;
+    background: #f6f6f6;
 }
 
-/* Нижня частина */
+#events_container a:hover h3 {
+    color: #252775;
+}
 
-footer {
-    margin-top: 30px;
-    padding: 20px;
+/* ---------- Підвал сторінки роботи ---------- */
+.page-footer {
+    padding: 15px;
     text-align: center;
-    background-color: #eeeeee;
-    color: #333333;
 }
 
-footer a {
-    color: #333333;
+.page-footer a {
+    color: #252775;
 }
 
-/* Адаптація */
-
-@media (max-width: 900px) {
-    .events-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* ---------- Ширина колонок як у Bootstrap на lpnu.ua ---------- */
+@media (max-width: 1199px) {
+    .container { width: 970px; }
+    .col { width: 33.33333333%; }    /* col-sm-4: 3 події в ряд */
+    .col-4 { clear: left; }
 }
 
-@media (max-width: 600px) {
-    .events-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media (max-width: 991px) {
+    .container { width: 750px; }
+}
+
+@media (max-width: 767px) {
+    .container { width: auto; }
+    .col { width: 50%; }             /* col-xs-6: 2 події в ряд */
+    .col-4 { clear: none; }
+    .col-3,
+    .col-5 { clear: left; }
+    #events_container h2 { font-size: 2.4rem; }
 }
