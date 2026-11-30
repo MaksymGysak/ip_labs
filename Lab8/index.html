@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №8 — SCSS: адаптивні стилі</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header id="hero_container" aria-label="Hero Image">
+        <section id="hero" style="background-image: url('https://lpnu.ua/sites/default/files/styles/hero/public/2026/11/19/news/38587/img2157.JPG?itok=qu8b2mdi');">
+            <div class="shadow"></div>
+            <div class="container hero__inner">
+                <h2 class="hero__title"><a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-prezentuvaly-proiekt-mapa-khabiv-talantiv-ukrainy">У Львівській політехніці презентували проєкт «Мапа хабів талантів України»</a></h2>
+            </div>
+        </section>
+        <nav class="shortcuts" aria-label="Швидкі посилання">
+                <a class="shortcut shortcut-1" href="https://lpnu.ua/pidhotovchi-kursy">
+                    <h3><i class="fas fa-info-circle" aria-hidden="true"></i><span>Підготовчі курси</span></h3>
+                </a>
+                <a class="shortcut shortcut-2" href="https://lpnu.ua/reflections">
+                    <h3><i class="fas fa-university" aria-hidden="true"></i><span>З ректорського столу</span></h3>
+                </a>
+                <a class="shortcut shortcut-3" href="https://lpnu.ua/politekhniky-dlia-peremohy">
+                    <h3><i class="fas fa-handshake" aria-hidden="true"></i><span>Політехніки - для перемоги</span></h3>
+                </a>
+                <a class="shortcut shortcut-4" href="https://lpnu.ua/knyha-pamiati">
+                    <h3><i class="fas fa-users" aria-hidden="true"></i><span>Книга пам&#x27;яті</span></h3>
+                </a>
+        </nav>
+    </header>
+
+    <div class="main-container container">
+        <main>
+            <section class="news" aria-labelledby="news-title">
+                <h2 class="news__title" id="news-title"><a href="https://lpnu.ua/news">Новини університету</a></h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/lvivska-politekhnika-zaproshuie-na-ukraine-us-academic-bridge-2027-ukrainsko-amerykanskyi">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38738/4uausacademicbridge2027promolandscape0.jpg?itok=OrRuO3TA" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 17:04</span>
+                            </div>
+                            <h3 class="news-card__title">Львівська політехніка запрошує на Ukraine–U.S. Academic Bridge 2027 — українсько-американський академічний міст</h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/studenty-kafedry-ttae-otrymaly-personalni-stypendii-naek-enerhoatom-0">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38734/geminigeneratedimagenlnr9enlnr9enlnr.jpg?itok=K6jpAR1D" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 16:25</span>
+                            </div>
+                            <h3 class="news-card__title">Студенти кафедри ТТАЕ отримали персональні стипендії АТ «НАЕК «Енергоатом» </h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/vid-aspiranta-do-profesora-traiektoriia-uspikhu-valeriia-dudykevycha">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38736/1geminigeneratedimagerjjg7krjjg7krjjg.jpg?itok=gW-LH5rF" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 16:00</span>
+                            </div>
+                            <h3 class="news-card__title">Від аспіранта до професора: траєкторія успіху Валерія Дудикевича </h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-vidbudetsia-forum-finansy-ta-aktyvy-u-zakladakh-vyshchoi-osvity-2026">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38733/1afisha-temna-novapage-00011.jpg?itok=muVmDC--" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 15:08</span>
+                            </div>
+                            <h3 class="news-card__title">У Львівській політехніці відбудеться форум «Фінанси та активи у закладах вищої освіти — 2026»</h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/profesor-lvivskoi-politekhniky-anatolii-kucher-vtretie-peremih-u-konkursi-molodyi-vchenyi-roku">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38731/geminigeneratedimagerfs2utrfs2utrfs2-1.jpg?itok=Rvgvpau9" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 14:13</span>
+                            </div>
+                            <h3 class="news-card__title">Професор Львівської політехніки Анатолій Кучер втретє переміг у конкурсі «Молодий вчений року»</h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/krasa-u-dzerkalakh-buttia-zustrich-iz-profesorom-yaroslavom-polishchukom-u-lvivskii">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38730/polischuk11.jpg?itok=6aM0JECw" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 12:54</span>
+                            </div>
+                            <h3 class="news-card__title">Краса у дзеркалах буття: зустріч із професором Ярославом Поліщуком у Львівській політехніці</h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-vidbuvsia-geoday26-deviat-shkilnykh-komand-zmahalysia-v-heodezychnykh">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38728/5img8302.jpg?itok=0TgUq81Z" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 12:10</span>
+                            </div>
+                            <h3 class="news-card__title">У Львівській політехніці відбувся GeoDay’26: дев’ять шкільних команд змагалися в геодезичних конкурсах</h3>
+                        </a>
+                    </article>
+                    <article class="news-card">
+                        <a href="https://lpnu.ua/news/natsionalnyi-universytet-lvivska-politekhnika-zaproshuie-na-navchannia-na-pidhotovchomu">
+                            <div class="news-card__teaser">
+                                <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/11/30/news/38727/codegeneratedimage.png?itok=F7w6-55a" alt="Заставка до новини" width="720" height="405" loading="lazy">
+                                <span class="news-card__date">30 листоп. 2026, 11:16</span>
+                            </div>
+                            <h3 class="news-card__title">Національний університет «Львівська політехніка» запрошує на навчання на Підготовчому відділенні «Відкритий шлях до вищої освіти»</h3>
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="page-footer">
+        <p><a href="../index.html">← До списку робіт</a></p>
+    </footer>
+</body>
+</html>
