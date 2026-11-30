@@ -1,69 +1,143 @@
 body {
     font-family: Arial, sans-serif;
-    margin: 0; padding: 0;
-    background-color: #f4f4f4; color: #333;
+    margin: 0;
+    padding: 0;
 }
-.main-header {
-    background-color: #2e7d32; color: white;
-    text-align: center; padding: 15px; margin-bottom: 20px;
+
+header {
+    text-align: center;
+    background: #4CAF50;
+    color: white;
+    padding: 10px 0;
+    position: sticky;           /* шапка «прилипає» до верху вікна */
+    top: 0;
+    z-index: 10;                /* шапка над заголовками секцій */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
-.container {
-    width: 90%; max-width: 1200px; margin: 0 auto;
+
+/* висота шапки = 10px + 40px + 10px = 60px */
+header h1 {
+    margin: 0;
+    line-height: 40px;
 }
-.section {
-    background: white; padding: 20px;
-    margin-bottom: 20px; border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+section {
+    padding: 20px;
 }
-.float-img {
-    float: left; width: 200px; height: 150px;
-    background-color: #2e7d32; margin-right: 20px;
+
+h2 {
+    position: sticky;           /* заголовок секції «прилипає» під шапкою */
+    top: 60px;                  /* = висота header */
+    background: #f9f9f9;
+    padding: 10px 0;
+    margin: 0;
+    z-index: 5;                 /* нижче за header, вище за текст */
+    border-bottom: 1px solid #ddd;
+}
+
+/* Секція 1 */
+#section-1 img {
+    float: left;                /* текст обтікає зображення справа */
+    margin-right: 20px;
     margin-bottom: 10px;
-    object-fit: cover;
+    width: 250px;
+    height: 250px;
 }
-.clearfix::after {
-    content: ""; clear: both; display: table;
+
+.text {
+    text-align: justify;
 }
-.multicolumn {
-    column-count: 3; column-gap: 30px;
-    column-rule: 1px solid #ccc;
+
+.clear {
+    clear: both;                /* абзац починається під зображенням */
 }
-.btn {
-    background-color: #2e7d32; color: white;
-    padding: 10px 20px; border: none;
-    border-radius: 4px; cursor: pointer;
+
+/* Секція 2 */
+.multicolumn-text {
+    column-width: 300px;
+    column-gap: 20px;
+    column-count: 2;            /* Текст у 2 колонки */
+    column-rule: 1px solid #ddd;
 }
-.btn:hover { background-color: #1b5e20; }
-.modal-overlay {
-    display: flex; position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center; align-items: center;
-    z-index: 1000;
+
+.multicolumn-text p {
+    margin-top: 0;
+    break-inside: avoid;        /* абзац не розривається між колонками */
 }
+
+
+/* Секція 3 */
+#subscribe-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#subscribe-button:hover {
+    background-color: #45a049;
+}
+
+/* Модальне вікно */
+#modal.hidden {
+    display: none;              /* вікно приховане до натискання кнопки */
+}
+
+#modal {
+    position: fixed;            /* накриває все вікно браузера */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;               /* поверх header (10) та h2 (5) */
+}
+
 .modal-content {
-    background: white; padding: 30px;
-    border-radius: 8px; width: 500px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    position: relative;
+    background: white;
+    width: 50%;
+    height: 50%;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-.form-group {
-    display: flex; gap: 10px; margin-top: 15px;
-    position: relative;
+
+input[type="email"] {
+    padding: 10px;
+    width: 80%;
+    margin: 10px 0;
+    font-size: 16px;
+    box-sizing: border-box;
 }
-.form-group input[type="email"] {
-    flex: 1; padding: 8px;
-    border: 1px solid #ccc; border-radius: 4px;
+
+button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
 }
-.btn-submit {
-    background-color: #388e3c; color: white;
-    border: none; padding: 8px 15px;
-    border-radius: 4px; cursor: pointer;
-}
-.tooltip {
-    position: absolute; bottom: -35px; right: 0;
-    background: white; border: 1px solid #ccc;
-    padding: 5px 10px; font-size: 12px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    border-radius: 3px;
+
+/* Адаптивність: на вузьких екранах 1 колонка, зображення без обтікання */
+@media (max-width: 600px) {
+    .multicolumn-text {
+        column-count: 1;
+    }
+
+    #section-1 img {
+        float: none;
+        display: block;
+        margin: 0 auto 10px;
+    }
+
+    .modal-content {
+        width: 90%;
+        height: auto;
+    }
 }
