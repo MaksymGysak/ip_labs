@@ -84,7 +84,6 @@ pre {
     background-color: #f4f4f4;
 }
 
-/* поки результату немає, порожній блок не показуємо */
 pre:empty {
     display: none;
 }
