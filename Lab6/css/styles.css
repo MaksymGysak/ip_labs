@@ -9,13 +9,12 @@ header {
     background: #4CAF50;
     color: white;
     padding: 10px 0;
-    position: sticky;           /* шапка «прилипає» до верху вікна */
+    position: sticky;
     top: 0;
-    z-index: 10;                /* шапка над заголовками секцій */
+    z-index: 10;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* висота шапки = 10px + 40px + 10px = 60px */
 header h1 {
     margin: 0;
     line-height: 40px;
@@ -26,18 +25,17 @@ section {
 }
 
 h2 {
-    position: sticky;           /* заголовок секції «прилипає» під шапкою */
-    top: 60px;                  /* = висота header */
+    position: sticky;
+    top: 60px;
     background: #f9f9f9;
     padding: 10px 0;
     margin: 0;
-    z-index: 5;                 /* нижче за header, вище за текст */
+    z-index: 5;
     border-bottom: 1px solid #ddd;
 }
 
-/* Секція 1 */
 #section-1 img {
-    float: left;                /* текст обтікає зображення справа */
+    float: left;
     margin-right: 20px;
     margin-bottom: 10px;
     width: 250px;
@@ -49,24 +47,21 @@ h2 {
 }
 
 .clear {
-    clear: both;                /* абзац починається під зображенням */
+    clear: both;
 }
 
-/* Секція 2 */
 .multicolumn-text {
     column-width: 300px;
     column-gap: 20px;
-    column-count: 2;            /* Текст у 2 колонки */
+    column-count: 2;
     column-rule: 1px solid #ddd;
 }
 
 .multicolumn-text p {
     margin-top: 0;
-    break-inside: avoid;        /* абзац не розривається між колонками */
+    break-inside: avoid;
 }
 
-
-/* Секція 3 */
 #subscribe-button {
     padding: 10px 20px;
     font-size: 16px;
@@ -80,13 +75,12 @@ h2 {
     background-color: #45a049;
 }
 
-/* Модальне вікно */
 #modal.hidden {
-    display: none;              /* вікно приховане до натискання кнопки */
+    display: none;
 }
 
 #modal {
-    position: fixed;            /* накриває все вікно браузера */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -95,7 +89,7 @@ h2 {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 100;               /* поверх header (10) та h2 (5) */
+    z-index: 100;
 }
 
 .modal-content {
@@ -124,7 +118,6 @@ button[type="submit"] {
     cursor: pointer;
 }
 
-/* Адаптивність: на вузьких екранах 1 колонка, зображення без обтікання */
 @media (max-width: 600px) {
     .multicolumn-text {
         column-count: 1;

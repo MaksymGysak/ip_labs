@@ -1,11 +1,5 @@
-/* =========================================================
-   Лабораторна робота №7 — Flexbox, Grid, transitions, animations
-   Варіант 2: header#hero_container + блок «Новини університету» (lpnu.ua)
-   ========================================================= */
-
-/* ---------- База ---------- */
 html {
-    font-size: 10px;                    /* 1rem = 10px, як на lpnu.ua */
+    font-size: 10px;
 }
 
 *,
@@ -40,7 +34,6 @@ img {
     padding: 0 15px;
 }
 
-/* ---------- Анімації ---------- */
 @keyframes fade-up {
     from {
         opacity: 0;
@@ -57,21 +50,17 @@ img {
     to   { background-size: 100%; }
 }
 
-/* =========================================================
-   HEADER #hero_container (Flexbox)
-   ========================================================= */
 #hero_container {
     display: flex;
     flex-direction: column;
     background: rgb(46, 49, 146);
 }
 
-/* Головне фото з заголовком новини */
 #hero {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;          /* заголовок притиснутий донизу */
+    justify-content: flex-end;
     align-items: center;
     min-height: 550px;
     background-color: rgb(46, 49, 146);
@@ -80,7 +69,6 @@ img {
     background-size: cover;
 }
 
-/* градієнт знизу, щоб білий текст читався на фото */
 #hero .shadow {
     position: absolute;
     bottom: 0;
@@ -91,7 +79,7 @@ img {
 }
 
 .hero__inner {
-    position: relative;                 /* над .shadow */
+    position: relative;
     z-index: 1;
     display: flex;
     justify-content: center;
@@ -115,7 +103,6 @@ img {
     color: #00A1E4;
 }
 
-/* Рядок швидких посилань */
 .shortcuts {
     display: flex;
     flex-wrap: nowrap;
@@ -127,7 +114,7 @@ img {
 
 .shortcut {
     display: flex;
-    flex: 1 1 25%;                      /* 4 однакові колонки */
+    flex: 1 1 25%;
     justify-content: center;
     align-items: center;
     min-height: 134px;
@@ -165,9 +152,6 @@ img {
     transform: scale(1.25) rotate(-8deg);
 }
 
-/* =========================================================
-   MAIN: «Новини університету» (Grid)
-   ========================================================= */
 .main-container {
     padding-top: 2rem;
     padding-bottom: 4rem;
@@ -193,7 +177,7 @@ img {
 
 .news-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);      /* Desktop: 4 колонки */
+    grid-template-columns: repeat(4, 1fr);
     gap: 3rem;
 }
 
@@ -201,7 +185,6 @@ img {
     animation: fade-up 0.8s ease-out both;
 }
 
-/* поява карток по черзі */
 .news-card:nth-child(2) { animation-delay: 0.1s; }
 .news-card:nth-child(3) { animation-delay: 0.2s; }
 .news-card:nth-child(4) { animation-delay: 0.3s; }
@@ -274,11 +257,6 @@ img {
     color: #252775;
 }
 
-/* =========================================================
-   МЕДІА-ЗАПИТИ: Mobile / Tablet / Desktop
-   ========================================================= */
-
-/* Tablet: 768px – 1023px */
 @media (min-width: 768px) and (max-width: 1023px) {
     #hero {
         min-height: 400px;
@@ -303,11 +281,10 @@ img {
     }
 
     .news-grid {
-        grid-template-columns: repeat(2, 1fr);  /* 2 колонки */
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Mobile: до 767px */
 @media (max-width: 767px) {
     #hero {
         min-height: 300px;
@@ -323,7 +300,7 @@ img {
     }
 
     .shortcuts {
-        flex-wrap: wrap;                /* 2 × 2 */
+        flex-wrap: wrap;
     }
 
     .shortcut {
@@ -351,7 +328,7 @@ img {
     }
 
     .news-grid {
-        grid-template-columns: 1fr;     /* 1 колонка */
+        grid-template-columns: 1fr;
         gap: 2.5rem;
     }
 }

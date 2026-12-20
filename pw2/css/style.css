@@ -1,29 +1,20 @@
-/* =========================================================
-   Практична робота №2 — лендінг «Pets» (варіант 2)
-   Макет: Figma «Landing Page UI Kit», фрейми «Pets 1280px» і «Pets 360px».
-   Кольори, шрифти та відступи зчитано з панелі Properties (Design Mode),
-   відстані — вимірюванням із затиснутою клавішею Alt.
-   ========================================================= */
-
-/* ---------- 1. Змінні: Color styles і Text styles макету ---------- */
 :root {
-    --text: #2D2D2D;            /* Text color */
-    --blue: #3366FF;            /* Blue — кнопка Log in */
-    --yellow: #F8D57E;          /* Yellow — Primary CTA */
+    --text: #2D2D2D;
+    --blue: #3366FF;
+    --yellow: #F8D57E;
     --white: #FFFFFF;
-    --bg-hero: #F7F5FD;         /* Fill «Header 1280px» */
-    --bg-video: #F2FAF8;        /* Fill «Video 1280px» */
-    --bg-card: #F7F7F7;         /* Fill картки Features */
-    --bg-feedback: #E5F4F2;     /* Fill «User Feedback 1280px» */
-    --bg-cta: #FCFAF5;          /* Fill «CTA 1280px» (Off white) */
+    --bg-hero: #F7F5FD;
+    --bg-video: #F2FAF8;
+    --bg-card: #F7F7F7;
+    --bg-feedback: #E5F4F2;
+    --bg-cta: #FCFAF5;
 
     --font: 'Poppins', sans-serif;
-    --radius: 10px;             /* Corner radius кнопок і карток */
-    --frame: 1280px;            /* ширина десктопного фрейму */
-    --gutter: 100px;            /* бічний відступ контенту у фреймі */
+    --radius: 10px;
+    --frame: 1280px;
+    --gutter: 100px;
 }
 
-/* ---------- 2. Скидання стилів ---------- */
 *,
 *::before,
 *::after {
@@ -38,7 +29,7 @@ html {
 
 body {
     font-family: var(--font);
-    font-size: 18px;            /* Body Text 18px – Regular */
+    font-size: 18px;
     line-height: 32px;
     font-weight: 400;
     color: var(--text);
@@ -64,7 +55,6 @@ button {
     font: inherit;
 }
 
-/* прихований для очей, але доступний для screen reader текст */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -81,8 +71,6 @@ button {
     padding: 0 var(--gutter);
 }
 
-/* ---------- 3. Компоненти ---------- */
-/* Кнопки: Auto layout horizontal, alignment center */
 .button {
     display: inline-flex;
     justify-content: center;
@@ -99,25 +87,24 @@ button {
     box-shadow: 0 10px 20px rgba(45, 45, 45, 0.15);
 }
 
-.button--yellow {               /* Get Started: 203 × 64, padding 16/50 */
+.button--yellow {
     min-width: 203px;
     padding: 16px 50px;
     background: var(--yellow);
 }
 
-.button--blue {                 /* Log in: 153 × 54, padding 11/50 */
+.button--blue {
     padding: 11px 50px;
     background: var(--blue);
     color: var(--white);
 }
 
-.button--small {                /* Contact us: 16px / 24px */
+.button--small {
     padding: 20px 52px;
     font-size: 16px;
     line-height: 24px;
 }
 
-/* Логотип: Auto layout horizontal, gap 10, center */
 .logo {
     display: flex;
     align-items: center;
@@ -131,7 +118,6 @@ button {
     text-transform: uppercase;
 }
 
-/* ---------- 4. Top Bar (1280 × 100) ---------- */
 .header__inner {
     display: flex;
     justify-content: space-between;
@@ -153,7 +139,6 @@ button {
     color: var(--blue);
 }
 
-/* ---------- 5. Hero «Header 1280px» (1280 × 600) ---------- */
 .hero {
     display: flex;
     justify-content: center;
@@ -165,25 +150,24 @@ button {
 }
 
 .hero__content {
-    display: flex;              /* Auto layout vertical, center */
+    display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 769px;
 }
 
 .hero__title {
-    font-size: 80px;            /* Headline 80px – SemiBold */
+    font-size: 80px;
     line-height: 90px;
     font-weight: 600;
 }
 
 .hero__text {
     max-width: 466px;
-    margin: 30px 0 40px;        /* виміряно через Alt: 30 і 40 px */
+    margin: 30px 0 40px;
     opacity: 0.4;
 }
 
-/* ---------- 6. Video (1280 × 600) ---------- */
 .video {
     display: flex;
     justify-content: center;
@@ -208,7 +192,6 @@ button {
     object-fit: cover;
 }
 
-/* Fill: Linear gradient поверх фото */
 .video__player::after {
     content: "";
     position: absolute;
@@ -236,14 +219,13 @@ button {
 }
 
 .video__play img {
-    transform: rotate(90deg);   /* Polygon у Figma повернутий на 90° */
+    transform: rotate(90deg);
 }
 
 .video__play:hover {
     transform: translate(-50%, -50%) scale(1.12);
 }
 
-/* ---------- 7. Logos (1280 × 400) ---------- */
 .partners {
     display: flex;
     flex-direction: column;
@@ -273,7 +255,6 @@ button {
     opacity: 1;
 }
 
-/* ---------- 8. Features (1280 × 728) ---------- */
 .features {
     display: flex;
     justify-content: center;
@@ -286,7 +267,6 @@ button {
     gap: 40px;
 }
 
-/* Картка: Auto layout vertical, gap 30, padding 40, align top left */
 .feature {
     display: flex;
     flex-direction: column;
@@ -304,7 +284,6 @@ button {
     box-shadow: 0 12px 30px rgba(45, 45, 45, 0.08);
 }
 
-/* Текстовий блок картки: Auto layout vertical, gap 15 */
 .feature__body {
     display: flex;
     flex-direction: column;
@@ -313,7 +292,7 @@ button {
 }
 
 .feature__title {
-    font-size: 18px;            /* Secondary Body Text Title 18px – SemiBold */
+    font-size: 18px;
     line-height: 32px;
     font-weight: 600;
 }
@@ -322,7 +301,6 @@ button {
     opacity: 0.5;
 }
 
-/* ---------- 9. User Feedback (1280 × 500) ---------- */
 .feedback {
     display: flex;
     justify-content: center;
@@ -353,9 +331,8 @@ button {
     opacity: 0.5;
 }
 
-/* ---------- 10. CTA (1280 × 502) ---------- */
 .cta {
-    display: flex;              /* Auto layout vertical, gap 40, center */
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -384,7 +361,6 @@ button {
     opacity: 0.5;
 }
 
-/* ---------- 11. Footer (1280 × 135) ---------- */
 .footer__inner {
     display: flex;
     justify-content: space-between;
@@ -429,9 +405,6 @@ button {
     text-decoration: underline;
 }
 
-/* =========================================================
-   12. Адаптив — фрейм «Pets 360px»
-   ========================================================= */
 @media (max-width: 900px) {
     :root {
         --gutter: 20px;
@@ -461,7 +434,7 @@ button {
 
     .hero__title,
     .cta__title {
-        font-size: 50px;        /* Secondary Titles 50px – SemiBold */
+        font-size: 50px;
         line-height: 60px;
     }
 

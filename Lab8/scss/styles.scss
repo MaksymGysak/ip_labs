@@ -1,20 +1,12 @@
-// =========================================================
-// Лабораторна робота №8 — SCSS для адаптивних стилів
-// Основа: Lab7 (header#hero_container + «Новини університету», lpnu.ua)
-// Компіляція: sass --watch scss:css
-// =========================================================
-
-// ---------- Змінні: кольори ----------
-$primary-color:   #252775;          // темно-синій lpnu
-$secondary-color: #00A1E4;          // блакитний (hover)
+$primary-color:   #252775;
+$secondary-color: #00A1E4;
 $text-color:      #333;
 $hero-color:      rgb(46, 49, 146);
 $muted-color:     #757575;
 $white:           #fff;
 
-// ---------- Змінні: шрифти ----------
 $font-family:       "Roboto Condensed", Arial, sans-serif;
-$font-size-root:    10px;            // 1rem = 10px
+$font-size-root:    10px;
 $font-size-base:    1.6rem;
 $font-size-small:   1.3rem;
 $font-size-card:    1.8rem;
@@ -23,12 +15,10 @@ $font-size-hero-sm: 2.4rem;
 $font-size-hero-md: 4rem;
 $font-size-hero-lg: 5rem;
 
-// ---------- Інші змінні ----------
 $container-width: 1170px;
 $gap:             3rem;
 $transition:      0.4s ease;
 
-// ---------- Мапа брейкпоінтів і міксина ----------
 $breakpoints: (
     mobile: 576px,
     tablet: 768px,
@@ -43,7 +33,6 @@ $breakpoints: (
     }
 }
 
-// ---------- Анімації ----------
 @keyframes fade-up {
     from {
         opacity: 0;
@@ -55,7 +44,6 @@ $breakpoints: (
     }
 }
 
-// ---------- База ----------
 html {
     font-size: $font-size-root;
 }
@@ -92,9 +80,6 @@ body {
     padding: 0 15px;
 }
 
-// =========================================================
-// HEADER #hero_container
-// =========================================================
 #hero_container {
     display: flex;
     flex-direction: column;
@@ -163,17 +148,16 @@ body {
         }
     }
 
-    // ---------- Швидкі посилання ----------
     .shortcuts {
         display: flex;
-        flex-wrap: wrap;                 // mobile: 2 × 2
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: stretch;
         border-top: 2px solid transparent;
         border-image: linear-gradient(to right, #2E3192, $white, #2E3192) 1;
 
         @include respond-to(tablet) {
-            flex-wrap: nowrap;           // tablet і desktop: 4 в ряд
+            flex-wrap: nowrap;
         }
     }
 
@@ -231,7 +215,6 @@ body {
         }
     }
 
-    // шахове чергування фону: mobile 1 і 4, з tablet — 2 і 4
     .shortcut-1,
     .shortcut-4 {
         background: $primary-color;
@@ -243,9 +226,6 @@ body {
     }
 }
 
-// =========================================================
-// MAIN: «Новини університету»
-// =========================================================
 .main-container {
     padding-top: 2rem;
     padding-bottom: 4rem;
@@ -277,16 +257,16 @@ body {
 
 .news-grid {
     display: grid;
-    grid-template-columns: 1fr;                          // mobile: 1 колонка
+    grid-template-columns: 1fr;
     gap: 2.5rem;
 
     @include respond-to(tablet) {
-        grid-template-columns: repeat(2, 1fr);           // tablet: 2 колонки
+        grid-template-columns: repeat(2, 1fr);
         gap: $gap;
     }
 
     @include respond-to(desktop) {
-        grid-template-columns: repeat(4, 1fr);           // desktop: 4 колонки
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
