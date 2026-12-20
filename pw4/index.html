@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4 — Робота з об'єктами в JavaScript. Прототипне наслідування</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Практична робота №4</h1>
+        <p>Робота з об'єктами в JavaScript. Прототипне наслідування. Варіант 2 — «Онлайн-магазин»</p>
+    </header>
+
+    <main>
+        <p class="hint">
+            Результати виводяться на сторінку і в консоль браузера
+            (<kbd>F12</kbd> → <strong>Console</strong>).
+        </p>
+
+        <h2>Об'єктна модель</h2>
+        <ul>
+            <li><code>Entity</code> — спільний прототип із методами <code>getName()</code>, <code>getInfo()</code> та <code>formatPrice()</code>.</li>
+            <li><code>Product</code> — товар: назва, ціна, категорія.</li>
+            <li><code>Order</code> — замовлення: список товарів, загальна сума, метод <code>addProduct()</code>.</li>
+            <li><code>Customer</code> — покупець: ім'я, список замовлень, метод <code>showOrders()</code>.</li>
+        </ul>
+
+        <h2>Результати</h2>
+        <pre id="output"></pre>
+
+        <p>Код: <a href="js/main.js">js/main.js</a></p>
+    </main>
+
+    <footer>
+        <p><a href="../index.html">← До списку робіт</a></p>
+    </footer>
+</body>
+</html>
